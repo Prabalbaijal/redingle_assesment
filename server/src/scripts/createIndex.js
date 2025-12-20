@@ -1,4 +1,4 @@
-import { esClient } from "../config/elastic.js";
+import  esClient  from "../config/elastic.js";
 
 const createIndex = async () => {
   const exists = await esClient.indices.exists({ index: "pokemon" });
@@ -17,7 +17,7 @@ const createIndex = async () => {
     });
   }
 
-  console.log("✅ ElasticSearch index ready");
+  console.log(" ElasticSearch index ready");
 };
 
 createIndex();
