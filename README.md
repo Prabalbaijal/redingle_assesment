@@ -107,6 +107,16 @@ docker exec -it redingle_assignment-backend-1 npm run ingest
 - Cloud services to simulate production
 
 ---
+## ⚠️ Deployment Note (Free Tier Behavior)
+
+This backend is deployed on **Render (Free Tier)**.
+
+Due to Render’s free-tier limitations:
+- The service may **go to sleep after a period of inactivity**
+- The **first request after inactivity may take a few seconds** (cold start)
+- Subsequent requests will be fast once the service is active
+
+This behavior is expected and does **not indicate any issue** with the application or deployment.
 
 ## 👨‍💻 Author
 
