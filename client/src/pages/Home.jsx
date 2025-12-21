@@ -36,24 +36,38 @@ export default function Home() {
   }, [dq, dType, dMinAttack]);
 
   return (
-    <div className="max-w-6xl mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-6">Pokédex 🔍</h1>
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900 text-white">
+      <div className="max-w-7xl mx-auto px-6 py-10">
+        <h1 className="text-4xl font-extrabold mb-8 tracking-tight bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">
+          Pokédex Search
+        </h1>
 
-      <SearchBar
-        q={q}
-        setQ={setQ}
-        type={type}
-        setType={setType}
-        minAttack={minAttack}
-        setMinAttack={setMinAttack}
-      />
+        <SearchBar
+          q={q}
+          setQ={setQ}
+          type={type}
+          setType={setType}
+          minAttack={minAttack}
+          setMinAttack={setMinAttack}
+        />
 
-      {loading && <p>Loading...</p>}
+        {loading && (
+          <p className="mt-6 text-cyan-300 animate-pulse">
+            Searching Pokémon...
+          </p>
+        )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        {data.map(p => (
-          <PokemonCard key={p.pokemonId} p={p} />
-        ))}
+        {!loading && data.length === 0 && (
+          <p className="mt-6 text-slate-400">
+            No Pokémon found
+          </p>
+        )}
+
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {data.map(p => (
+            <PokemonCard key={p.pokemonId} p={p} />
+          ))}
+        </div>
       </div>
     </div>
   );
