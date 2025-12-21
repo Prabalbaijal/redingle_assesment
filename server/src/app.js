@@ -1,5 +1,6 @@
 import express from "express";
 import pokemonRoutes from "./routes/pokemon.routes.js";
+import cors from "cors";
 
 const app = express();
 
