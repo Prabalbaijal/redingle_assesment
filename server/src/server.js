@@ -4,8 +4,10 @@ dotenv.config();
 import app from "./app.js";
 import { connectDB } from "./config/db.js";
 
+const PORT = process.env.PORT || 3000;
+
 await connectDB();
 
-app.listen(3000, () =>
-  console.log(" Backend running on port 3000")
-);
+app.listen(PORT, () => {
+  console.log(`Backend running on port ${PORT}`);
+});
