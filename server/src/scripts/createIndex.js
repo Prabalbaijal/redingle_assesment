@@ -5,16 +5,50 @@ const createIndex = async () => {
 
   if (!exists) {
     await esClient.indices.create({
-      index: "pokemon",
-      mappings: {
-        properties: {
-          name: { type: "text" },
-          types: { type: "keyword" },
-          abilities: { type: "text" },
-          "stats.attack": { type: "integer" }
+  index: "pokemon",
+  settings: {
+    analysis: {
+      tokenizer: {
+        edge_ngram_tokenizer: {
+          type: "edge_ngram",
+          min_gram: 2,
+          max_gram: 15,
+          token_chars: ["letter"]
+        }
+      },
+      analyzer: {
+        edge_ngram_analyzer: {
+          type: "custom",
+          tokenizer: "edge_ngram_tokenizer",
+          filter: ["lowercase"]
         }
       }
-    });
+    }
+  },
+  mappings: {
+    properties: {
+      name: {
+        type: "text",
+        fields: {
+          keyword: { type: "keyword" },
+          ngram: {
+            type: "text",
+            analyzer: "edge_ngram_analyzer",
+            search_analyzer: "standard"
+          }
+        }
+      },
+      types: { type: "keyword" },
+      abilities: { type: "text" },
+      stats: {
+        properties: {
+          attack: { type: "integer" }
+        }
+      }
+    }
+  }
+});
+
   }
 
   console.log(" ElasticSearch index ready");

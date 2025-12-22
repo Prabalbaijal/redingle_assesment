@@ -4,23 +4,22 @@ export const elasticSearch = async ({ q, type, minAttack }) => {
   const should = [];
   const filter = [];
 
-  // ---- TEXT SEARCH (fuzzy + boosted) ----
+  //  SEMANTIC + FUZZY SEARCH 
   if (q) {
     should.push(
       {
         match: {
-          name: {
+          "name.ngram": {
             query: q,
-            fuzziness: "AUTO",
             boost: 3
           }
         }
       },
       {
         match: {
-          types: {
+          name: {
             query: q,
-            boost: 2
+            fuzziness: "AUTO"
           }
         }
       },
@@ -34,7 +33,7 @@ export const elasticSearch = async ({ q, type, minAttack }) => {
     );
   }
 
-  // ---- FILTERS (non-scoring) ----
+  //  FILTERS 
   if (type) {
     filter.push({
       term: { types: type }
