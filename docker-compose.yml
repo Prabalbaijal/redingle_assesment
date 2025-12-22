@@ -9,6 +9,7 @@ services:
       - mongo
       - elasticsearch
 
+
   mongo:
     image: mongo:7
     container_name: mongo

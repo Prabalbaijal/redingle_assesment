@@ -1,7 +1,13 @@
-import { createClient } from "redis";
+import Redis from "ioredis";
 
-export const redisClient = createClient({
-  url: process.env.REDIS_URL
+const redis = new Redis(process.env.REDIS_URL);
+
+redis.on("connect", () => {
+  console.log("Redis connected");
 });
 
-redisClient.connect();
+redis.on("error", (err) => {
+  console.error("Redis error:", err);
+});
+
+export default redis;
